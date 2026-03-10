@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 320px;
+      font-family: 'Segoe UI', 'Roboto', sans-serif;
+      background: #1a1a2e;
+      color: #e0e0e0;
+      padding: 20px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .header svg {
+      width: 28px;
+      height: 28px;
+      fill: #a5b4fc;
+    }
+    .header h1 {
+      font-size: 18px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #6366f1, #a5b4fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    p {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #aaa;
+      margin-bottom: 12px;
+    }
+    .setting {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-top: 1px solid #2a2a4a;
+    }
+    .setting label {
+      font-size: 13px;
+      color: #ccc;
+    }
+    .setting input[type="text"] {
+      width: 160px;
+      padding: 6px 10px;
+      border: 1px solid #3a3a5a;
+      border-radius: 6px;
+      background: #2a2a4a;
+      color: #e0e0e0;
+      font-size: 12px;
+    }
+    .setting input[type="text"]:focus {
+      outline: none;
+      border-color: #6366f1;
+    }
+    .save-btn {
+      width: 100%;
+      margin-top: 16px;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .save-btn:hover { opacity: 0.9; }
+    .status {
+      text-align: center;
+      font-size: 12px;
+      margin-top: 8px;
+      color: #4ade80;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .status.visible { opacity: 1; }
+    .footer {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #2a2a4a;
+      font-size: 11px;
+      color: #666;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+    <h1>YT Summarizer</h1>
+  </div>
+
+  <p>AI-powered YouTube video summaries. Navigate to any YouTube video and click the "Summarize" button below the player.</p>
+
+  <div class="setting">
+    <label>Backend URL</label>
+    <input type="text" id="backendUrl" value="http://localhost:3456" />
+  </div>
+
+  <div class="setting">
+    <label>Default Format</label>
+    <select id="defaultFormat" style="padding:6px 10px; border:1px solid #3a3a5a; border-radius:6px; background:#2a2a4a; color:#e0e0e0; font-size:12px;">
+      <option value="paragraph">Paragraph</option>
+      <option value="bullets">Bullet Points</option>
+    </select>
+  </div>
+
+  <button class="save-btn" id="saveBtn">Save Settings</button>
+  <div class="status" id="status">Settings saved!</div>
+
+  <div class="footer">
+    v1.0.0 &mdash; Open source &amp; privacy-first
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
